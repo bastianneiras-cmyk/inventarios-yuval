@@ -4,7 +4,7 @@
  * API_URL:          dirección del Web App de Apps Script, termina en /exec (README, paso 5).
  * GOOGLE_CLIENT_ID: ID de cliente de Google (README, paso 4). Es público, no es una clave.
  *
- * Con API_URL vacío y abierto en localhost, la app usa el simulador de la carpeta dev/.
+ * Abierta en localhost, la app usa siempre el simulador de la carpeta dev/ (datos ficticios).
  */
 export const CONFIG = {
   API_URL: 'https://script.google.com/macros/s/AKfycbzeA6FBZelIMKF39HD2SpGLAg5vXflO-aFx4dL-PIK2NUFLbQ148Su8cqTUoHDmfnKegQ/exec',
