@@ -1,17 +1,17 @@
-/* base.css — Colores, tipografía y controles comunes. Rojo, gris y amarillo del logo de Yuval SpA. */
+/* base.css — Colores, tipografía y controles comunes. Rojo, carbón, gris acero y amarillo del logo Yuval Inventarios. */
 
 :root {
-  --rojo: #dc0000;
-  --rojo-oscuro: #b00000;
-  --rojo-suave: #fdeceb;
-  --gris: #32312e;
-  --gris-2: #5f5d57;
-  --gris-3: #8b8982;
-  --linea: #d9d7d2;
-  --fondo: #f3f2f0;
+  --rojo: #c8102e;
+  --rojo-oscuro: #a00c25;
+  --rojo-suave: #fbe9ec;
+  --gris: #2a2e33;
+  --gris-2: #5a626b;
+  --gris-3: #8a949c;
+  --linea: #d5dade;
+  --fondo: #f2f4f5;
   --superficie: #ffffff;
-  --amarillo: #fff400;
-  --amarillo-suave: #fffbc2;
+  --amarillo: #fec215;
+  --amarillo-suave: #fff4cc;
   --verde: #1b6e36;
   --verde-suave: #e6f3ea;
   --radio: 10px;
@@ -50,7 +50,7 @@ button, a, [role="button"], label.boton {
 button { cursor: pointer; }
 button:disabled { cursor: default; }
 
-:focus-visible { outline: 3px solid #f0b400; outline-offset: 2px; }
+:focus-visible { outline: 3px solid #e0a800; outline-offset: 2px; }
 
 .icono {
   width: 24px; height: 24px; flex: none;
@@ -68,15 +68,15 @@ button:disabled { cursor: default; }
 .boton:active:not(:disabled) { transform: scale(0.97); background: var(--fondo); }
 .boton:disabled { opacity: 0.5; }
 .boton.principal { background: var(--rojo); border-color: var(--rojo); color: #fff; }
-.boton.principal:disabled { opacity: 1; background: #dedcd7; border-color: #dedcd7; color: var(--gris-2); }
+.boton.principal:disabled { opacity: 1; background: #dde1e4; border-color: #dde1e4; color: var(--gris-2); }
 .boton.principal:active:not(:disabled) { background: var(--rojo-oscuro); }
-.boton.escanear { background: var(--amarillo); border-color: #d8ce00; color: var(--gris); }
-.boton.escanear:active:not(:disabled) { background: #e8dd00; }
+.boton.escanear { background: var(--amarillo); border-color: #e0a800; color: var(--gris); }
+.boton.escanear:active:not(:disabled) { background: #f0b000; }
 
 @media (hover: hover) and (pointer: fine) {
   .boton:hover:not(:disabled) { background: var(--fondo); }
   .boton.principal:hover:not(:disabled) { background: var(--rojo-oscuro); }
-  .boton.escanear:hover:not(:disabled) { background: #f1e600; }
+  .boton.escanear:hover:not(:disabled) { background: #ffcd3c; }
 }
 
 .campo { display: grid; gap: 4px; font-weight: 600; font-size: 14px; }
@@ -90,10 +90,10 @@ button:disabled { cursor: default; }
 .nota { color: var(--gris-2); font-size: 14px; }
 .aviso-error {
   padding: 10px 12px; border-radius: var(--radio);
-  background: var(--rojo-suave); color: #8c0000; border: 1px solid #f0b6b3; overflow-wrap: anywhere;
+  background: var(--rojo-suave); color: #8a0b20; border: 1px solid #eeb3bd; overflow-wrap: anywhere;
 }
 .aviso-ok { padding: 10px 12px; border-radius: var(--radio); background: var(--verde-suave); color: #11512a; border: 1px solid #b4d8c0; }
-.aviso { padding: 10px 12px; border-radius: var(--radio); background: var(--amarillo-suave); border: 1px solid #ded47a; }
+.aviso { padding: 10px 12px; border-radius: var(--radio); background: var(--amarillo-suave); border: 1px solid #ecc96a; }
 .ocupado { opacity: 0.6; pointer-events: none; }
 
 .numero { font-variant-numeric: tabular-nums; }
