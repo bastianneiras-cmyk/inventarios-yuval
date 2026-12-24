@@ -1,0 +1,108 @@
+/* base.css — Colores, tipografía y controles comunes. Rojo, gris y amarillo del logo de Yuval SpA. */
+
+:root {
+  --rojo: #dc0000;
+  --rojo-oscuro: #b00000;
+  --rojo-suave: #fdeceb;
+  --gris: #32312e;
+  --gris-2: #5f5d57;
+  --gris-3: #8b8982;
+  --linea: #d9d7d2;
+  --fondo: #f3f2f0;
+  --superficie: #ffffff;
+  --amarillo: #fff400;
+  --amarillo-suave: #fffbc2;
+  --verde: #1b6e36;
+  --verde-suave: #e6f3ea;
+  --radio: 10px;
+  --salida: cubic-bezier(0.23, 1, 0.32, 1);
+  color-scheme: light;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  -webkit-tap-highlight-color: transparent;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font: 16px/1.4 "Segoe UI", system-ui, -apple-system, Roboto, "Helvetica Neue", Arial, sans-serif;
+  color: var(--gris);
+  background: var(--fondo);
+}
+
+h1, h2, h3, p, ul, ol, figure { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+[hidden] { display: none !important; }
+
+button, input, select, textarea { font: inherit; color: inherit; }
+input, select, textarea { font-size: 16px; }
+
+button, a, [role="button"], label.boton {
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-touch-callout: none;
+}
+button { cursor: pointer; }
+button:disabled { cursor: default; }
+
+:focus-visible { outline: 3px solid #f0b400; outline-offset: 2px; }
+
+.icono {
+  width: 24px; height: 24px; flex: none;
+  fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round;
+}
+
+.boton {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 48px; padding: 8px 18px;
+  border: 1px solid var(--gris-3); border-radius: var(--radio);
+  background: var(--superficie); color: var(--gris);
+  font-weight: 600; text-decoration: none; cursor: pointer;
+  transition: transform 110ms var(--salida), background-color 110ms;
+}
+.boton:active:not(:disabled) { transform: scale(0.97); background: var(--fondo); }
+.boton:disabled { opacity: 0.5; }
+.boton.principal { background: var(--rojo); border-color: var(--rojo); color: #fff; }
+.boton.principal:disabled { opacity: 1; background: #dedcd7; border-color: #dedcd7; color: var(--gris-2); }
+.boton.principal:active:not(:disabled) { background: var(--rojo-oscuro); }
+.boton.escanear { background: var(--amarillo); border-color: #d8ce00; color: var(--gris); }
+.boton.escanear:active:not(:disabled) { background: #e8dd00; }
+
+@media (hover: hover) and (pointer: fine) {
+  .boton:hover:not(:disabled) { background: var(--fondo); }
+  .boton.principal:hover:not(:disabled) { background: var(--rojo-oscuro); }
+  .boton.escanear:hover:not(:disabled) { background: #f1e600; }
+}
+
+.campo { display: grid; gap: 4px; font-weight: 600; font-size: 14px; }
+.campo input, .campo select, .campo textarea, .entrada {
+  width: 100%; min-height: 48px; padding: 10px 12px;
+  border: 1px solid var(--gris-3); border-radius: var(--radio); background: #fff;
+  font-weight: 400; font-size: 16px;
+}
+.campo .ayuda { font-weight: 400; color: var(--gris-2); }
+
+.nota { color: var(--gris-2); font-size: 14px; }
+.aviso-error {
+  padding: 10px 12px; border-radius: var(--radio);
+  background: var(--rojo-suave); color: #8c0000; border: 1px solid #f0b6b3; overflow-wrap: anywhere;
+}
+.aviso-ok { padding: 10px 12px; border-radius: var(--radio); background: var(--verde-suave); color: #11512a; border: 1px solid #b4d8c0; }
+.aviso { padding: 10px 12px; border-radius: var(--radio); background: var(--amarillo-suave); border: 1px solid #ded47a; }
+.ocupado { opacity: 0.6; pointer-events: none; }
+
+.numero { font-variant-numeric: tabular-nums; }
+
+/* Recuadro de firma */
+.firma-marco { position: relative; }
+.firma-lienzo { display: block; width: 100%; height: 210px; background: #fff; border: 2px solid var(--gris); border-radius: var(--radio); touch-action: none; cursor: crosshair; }
+.firma-guia { position: absolute; left: 24px; right: 24px; bottom: 40px; padding-top: 6px; border-top: 1px solid var(--gris-3); color: var(--gris-2); font-size: 14px; pointer-events: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; animation-iteration-count: 1 !important; }
+}
