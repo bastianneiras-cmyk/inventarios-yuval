@@ -109,7 +109,7 @@ export function svgHoja(dibujos, f) {
   const [w, alto] = tamanoHoja(f), n = (v) => v.toFixed(2);
   const partes = dibujos.map((d, i) => {
     const { x, y } = ubicar(i, f);
-    const borde = `<rect x="${n(x)}" y="${n(y)}" width="${n(f.ancho)}" height="${n(f.alto)}" rx="1.5" fill="${d ? '#fff' : '#eceae6'}" stroke="#bbb8b0" stroke-width="0.2" stroke-dasharray="1 0.8"/>`;
+    const borde = `<rect x="${n(x)}" y="${n(y)}" width="${n(f.ancho)}" height="${n(f.alto)}" rx="1.5" fill="${d ? '#fff' : '#eceef0'}" stroke="#b9c0c6" stroke-width="0.2" stroke-dasharray="1 0.8"/>`;
     if (!d) return borde;
     return `${borde}<g transform="translate(${n(x)} ${n(y)})">${d.rects.map((r) => `<rect x="${r[0].toFixed(3)}" y="${r[1].toFixed(3)}" width="${r[2].toFixed(3)}" height="${r[3].toFixed(3)}"/>`).join('')}${
       d.textos.map((t) => `<text x="${n(t.x)}" y="${n(t.y)}" font-size="${n(t.pt * PT)}"${t.negrita ? ' font-weight="700"' : ''}>${escapar(t.texto)}</text>`).join('')}</g>`;
