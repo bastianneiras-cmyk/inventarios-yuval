@@ -1,0 +1,9 @@
+# Planilla original y cualquier archivo con datos personales
+referencia/
+*.xlsx
+*.xls
+*.csv
+instalar/
+PROMPT_Inventarios_Yuval.md
+.claude/
+__pycache__/

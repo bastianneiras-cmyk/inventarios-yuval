@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inventarios Yuval SpA</title>
+<meta name="robots" content="noindex">
+<script>
+// Teléfonos y tabletas chicas van a la versión móvil; el resto, a la de escritorio.
+var tactil = matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) < 820;
+location.replace(tactil ? 'm/' : 'web/');
+</script>
+</head>
+<body>
+<p><a href="m/">Versión móvil</a> · <a href="web/">Versión de escritorio</a></p>
+</body>
+</html>
