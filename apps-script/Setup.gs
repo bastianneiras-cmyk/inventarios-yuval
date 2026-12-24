@@ -79,7 +79,7 @@ function prepararHoja_(libro, nombre) {
   });
   if (h.getMaxColumns() < cols.length) h.insertColumnsAfter(h.getMaxColumns(), cols.length - h.getMaxColumns());
   h.getRange(1, 1, 1, cols.length).setValues([cols.map(function (c) { return c[0]; })])
-    .setFontWeight('bold').setBackground('#DC0000').setFontColor('#FFFFFF');
+    .setFontWeight('bold').setBackground('#C8102E').setFontColor('#FFFFFF');
   h.setFrozenRows(1);
   const filas = Math.max(h.getMaxRows() - 1, 1);
   cols.forEach(function (c, i) { h.getRange(2, i + 1, filas, 1).setNumberFormat(FORMATOS[c[1]]); });
