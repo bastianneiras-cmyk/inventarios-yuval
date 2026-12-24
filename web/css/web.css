@@ -48,7 +48,7 @@ input[type="checkbox"], input[type="radio"] { flex: none; width: 19px; height: 1
 .quitar .icono { width: 18px; height: 18px; }
 .quitar:disabled { opacity: 0.35; }
 .oculto { position: absolute; width: 1px; height: 1px; min-height: 0; opacity: 0; }
-label.boton:focus-within { outline: 3px solid #f0b400; outline-offset: 2px; }
+label.boton:focus-within { outline: 3px solid #e0a800; outline-offset: 2px; }
 .contenedor { display: contents; }
 
 .pestanas { display: flex; flex-wrap: wrap; border-bottom: 2px solid var(--linea); }
@@ -79,7 +79,7 @@ label.boton:focus-within { outline: 3px solid #f0b400; outline-offset: 2px; }
 .tabla.libre { max-height: none; min-height: 0; }
 .tabla > .nota { padding: 10px 14px; }
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
-.tabla th { position: sticky; top: 0; z-index: 1; padding: 8px 10px; text-align: left; font-size: 13px; white-space: nowrap; background: #ebe9e5; }
+.tabla th { position: sticky; top: 0; z-index: 1; padding: 8px 10px; text-align: left; font-size: 13px; white-space: nowrap; background: #e8ebee; }
 .tabla th button { display: inline-flex; align-items: center; gap: 4px; min-height: 26px; padding: 0; border: 0; background: none; font-weight: 700; }
 .tabla th[aria-sort="ascending"] button::after { content: "▲"; font-size: 9px; }
 .tabla th[aria-sort="descending"] button::after { content: "▼"; font-size: 9px; }
@@ -91,19 +91,19 @@ table { width: 100%; border-collapse: collapse; font-size: 14px; }
 tr.abre, .etiquetas tbody tr { cursor: pointer; }
 .abrir { padding: 0; border: 0; background: none; font-weight: 600; text-align: inherit; font-variant-numeric: inherit; }
 tr.elegida { background: var(--amarillo-suave); }
-tr.apagada { color: var(--gris-2); background: #f8f7f5; }
-.texto-alerta { color: #a00000; font-weight: 600; }
+tr.apagada { color: var(--gris-2); background: #f7f8f9; }
+.texto-alerta { color: #a00c25; font-weight: 600; }
 .pie-tabla { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 20px; min-height: 34px; font-size: 14px; color: var(--gris-2); }
 .paginas { display: flex; align-items: center; gap: 6px; }
 .exportar { display: flex; align-items: center; gap: 12px; }
 .vacio { padding: 34px 26px; text-align: center; color: var(--gris-2); }
 .cargando { padding: 18px 14px; }
-.barra-seleccion { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 12px; padding: 8px 14px; background: var(--amarillo-suave); border: 1px solid #ded47a; border-radius: var(--radio); }
+.barra-seleccion { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin-bottom: 12px; padding: 8px 14px; background: var(--amarillo-suave); border: 1px solid #ecc96a; border-radius: var(--radio); }
 
-.insignia { display: inline-block; padding: 1px 8px; border-radius: 6px; background: #e6e4df; color: var(--gris); font-size: 12.5px; font-weight: 600; white-space: nowrap; }
+.insignia { display: inline-block; padding: 1px 8px; border-radius: 6px; background: #e4e8eb; color: var(--gris); font-size: 12.5px; font-weight: 600; white-space: nowrap; }
 .insignia.bien { background: var(--verde-suave); color: #11512a; }
-.insignia.ojo { background: #fff3a8; color: #4d4300; }
-.insignia.mal { background: var(--rojo-suave); color: #8c0000; }
+.insignia.ojo { background: #ffe9a3; color: #4d3800; }
+.insignia.mal { background: var(--rojo-suave); color: #8a0b20; }
 
 /* ---------- Paneles y fichas ---------- */
 
@@ -161,7 +161,7 @@ tr.apagada { color: var(--gris-2); background: #f8f7f5; }
 .ventana[open] { display: flex; flex-direction: column; }
 .ventana.ancha { width: min(820px, calc(100vw - 32px)); }
 .ventana.lateral { width: min(560px, 100vw); height: 100dvh; max-height: none; margin: 0 0 0 auto; border-radius: 0; }
-.ventana::backdrop { background: rgb(30 29 27 / 0.45); }
+.ventana::backdrop { background: rgb(32 35 41 / 0.45); }
 .ventana > header { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 14px 10px 20px; border-bottom: 1px solid var(--linea); }
 .ventana > header h2 { font-size: 19px; overflow-wrap: anywhere; }
 .ventana-cuerpo { display: grid; grid-template-columns: minmax(0, 1fr); align-content: start; gap: 14px; padding: 16px 20px 20px; overflow-y: auto; overscroll-behavior: contain; }
@@ -172,7 +172,7 @@ tr.apagada { color: var(--gris-2); background: #f8f7f5; }
 .impresion { position: fixed; right: 0; bottom: 0; width: 1px; height: 1px; border: 0; opacity: 0; }
 
 .aviso-breve { position: fixed; inset: auto auto 24px 50%; translate: -50% 0; margin: 0; max-width: min(560px, 90vw); padding: 12px 18px; border: 0; border-radius: var(--radio); background: var(--gris); color: #fff; font-weight: 600; box-shadow: 0 8px 28px rgb(0 0 0 / 0.28); }
-.aviso-breve.mal { background: #9c0000; }
+.aviso-breve.mal { background: #a00c25; }
 
 @media (prefers-reduced-motion: no-preference) {
   .ventana { transition: opacity 160ms var(--salida), translate 200ms var(--salida); }
@@ -193,7 +193,7 @@ tr.apagada { color: var(--gris-2); background: #f8f7f5; }
 .medidas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 12px; padding-top: 10px; }
 .medidas .enlace { grid-column: 1 / -1; justify-self: start; }
 summary { cursor: pointer; font-weight: 600; font-size: 14px; }
-.vista-hoja { display: grid; place-items: center; padding: 14px; background: #dcdad5; border-radius: 8px; }
+.vista-hoja { display: grid; place-items: center; padding: 14px; background: #d9dde1; border-radius: 8px; }
 .vista-hoja svg { display: block; width: auto; max-width: 100%; max-height: 380px; box-shadow: 0 1px 4px rgb(0 0 0 / 0.25); }
 .vista-hoja:empty { display: none; }
 
@@ -201,7 +201,7 @@ summary { cursor: pointer; font-weight: 600; font-size: 14px; }
 
 @media (hover: hover) and (pointer: fine) {
   .menu li a:not([aria-current]):hover, .quitar:hover:not(:disabled), .lista-corta button:hover { background: var(--fondo); }
-  tr.abre:not(.elegida):hover, .etiquetas tbody tr:not(.elegida):hover { background: #f6f4f1; }
+  tr.abre:not(.elegida):hover, .etiquetas tbody tr:not(.elegida):hover { background: #f5f6f8; }
   button.cifra:hover { border-color: var(--gris-3); }
   .sugerencias li:not(.nada):hover { background: var(--fondo); }
 }
