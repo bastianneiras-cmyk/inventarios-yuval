@@ -1,0 +1,24 @@
+/* manual.css — Hoja de estilo de los manuales. Pensada para leer en pantalla e imprimir en carta. */
+@page { size: letter; margin: 14mm; }
+* { box-sizing: border-box; }
+body { margin: 0 auto; max-width: 800px; padding: 28px 24px 60px; background: #fff; color: #32312e; font: 16px/1.5 "Segoe UI", system-ui, Roboto, Arial, sans-serif; }
+header { display: flex; align-items: center; gap: 20px; padding-bottom: 14px; border-bottom: 4px solid #dc0000; }
+header img { width: 132px; height: auto; }
+h1 { margin: 0; font-size: 26px; line-height: 1.2; }
+header p { margin: 2px 0 0; color: #5f5d57; }
+h2 { margin: 28px 0 8px; font-size: 20px; break-after: avoid; }
+p, ul, ol { margin: 0 0 10px; }
+ul, ol { padding-left: 24px; }
+li { margin-bottom: 4px; }
+section { break-inside: avoid; }
+table { width: 100%; border-collapse: collapse; margin-bottom: 12px; font-size: 15px; }
+th, td { padding: 7px 10px; text-align: left; vertical-align: top; border: 1px solid #d9d7d2; }
+th { background: #f3f2f0; }
+tr { break-inside: avoid; }
+.ojo { padding: 10px 14px; background: #fffbc2; border: 1px solid #ded47a; border-radius: 8px; }
+@media print {
+  body { max-width: none; padding: 0; font-size: 11pt; }
+  h2 { margin-top: 16px; font-size: 14pt; }
+  table { font-size: 10pt; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}

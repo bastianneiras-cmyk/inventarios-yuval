@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Manual del administrador · Inventarios Yuval SpA</title>
+<link rel="stylesheet" href="manual.css">
+</head>
+<body>
+<header>
+  <img src="../shared/img/logo-yuval.png" alt="Yuval SpA">
+  <div><h1>Manual del administrador</h1><p>Inventarios en el computador</p></div>
+</header>
+
+<section>
+<h2>La idea central</h2>
+<p>Todo queda en un libro de movimientos que no se borra. El stock y los cargos salen de ese libro. Un error se corrige con una <strong>anulación</strong> o un <strong>ajuste</strong>, nunca editando la planilla de Google.</p>
+</section>
+
+<section>
+<h2>Rutina</h2>
+<table>
+  <tr><th>Cuándo</th><th>Qué revisar</th></tr>
+  <tr><td>Cada día</td><td><strong>Inicio</strong>: traspasos en camino y productos bajo el mínimo.</td></tr>
+  <tr><td>Cada semana</td><td><strong>Alertas</strong>: devoluciones atrasadas y certificaciones que vencen.</td></tr>
+  <tr><td>Cada mes</td><td><strong>Reportes</strong>, conteo de algunos productos por bodega y <strong>Configuración › Revisar stock</strong>. Guarda una copia de la planilla de Google.</td></tr>
+</table>
+</section>
+
+<section>
+<h2>Usuarios</h2>
+<p><strong>Maestros › Usuarios › Nuevo usuario.</strong> Cada persona entra con su propia cuenta de Google.</p>
+<table>
+  <tr><th>Perfil</th><th>Qué puede hacer</th></tr>
+  <tr><td>Administrador</td><td>Todo.</td></tr>
+  <tr><td>Bodeguero</td><td>Registra en las bodegas que le asignes. Anula solo sus actas del mismo día.</td></tr>
+  <tr><td>Supervisor</td><td>Ve lo que tiene a cargo su equipo. Asócialo a su ficha de trabajador.</td></tr>
+  <tr><td>Consulta</td><td>Mira y exporta. No registra nada.</td></tr>
+</table>
+<p>Si alguien se va, desactiva su usuario. Si pierde el teléfono, abre su ficha y usa <strong>Cerrar sesiones</strong>.</p>
+</section>
+
+<section>
+<h2>Trabajadores y productos</h2>
+<ul>
+  <li><strong>Trabajadores:</strong> completa sus tallas, su bodega y su supervisor. Con eso el móvil sugiere la talla y el supervisor ve a su equipo.</li>
+  <li><strong>Se devuelve:</strong> marca esta opción en herramientas y equipos. Quedan a cargo de la persona hasta que los devuelva.</li>
+  <li><strong>Se controla por N° de serie:</strong> úsala cuando cada unidad se identifica o se certifica por separado.</li>
+  <li><strong>Familia:</strong> escribe el mismo nombre en todas las tallas de una prenda. Así aparecen juntas en el móvil.</li>
+  <li>Para cargar muchos, usa <strong>Importar</strong>. Muestra los errores antes de guardar.</li>
+</ul>
+</section>
+
+<section>
+<h2>Stock</h2>
+<ul>
+  <li><strong>Partir una bodega:</strong> cuéntala y usa <strong>Stock › Cargar saldo inicial</strong>. Se hace una vez por producto y bodega.</li>
+  <li><strong>El conteo no calza:</strong> abre el producto, <strong>Ajustar stock</strong>, escribe lo que contaste y el motivo.</li>
+  <li><strong>Faltó algo en un traspaso:</strong> abre el acta en <strong>Actas</strong> y usa <strong>Resolver</strong>. Vuelve al origen o se da de baja.</li>
+</ul>
+</section>
+
+<section>
+<h2>Corregir un error</h2>
+<ul>
+  <li><strong>Un acta completa:</strong> <strong>Actas</strong>, ábrela y usa <strong>Anular acta</strong>. El stock y los cargos vuelven atrás.</li>
+  <li><strong>Un solo movimiento:</strong> <strong>Movimientos</strong>, ábrelo y usa <strong>Anular movimiento</strong>.</li>
+</ul>
+<p>Lo anulado sigue visible. <strong>Configuración › Auditoría</strong> muestra quién hizo cada cosa.</p>
+</section>
+
+<section>
+<h2>Certificaciones</h2>
+<ol>
+  <li><strong>Maestros › Series</strong>, abre la serie y usa <strong>Enviar a certificar</strong>. Queda fuera del stock disponible.</li>
+  <li>Cuando regrese, ábrela otra vez, usa <strong>Volvió del laboratorio</strong> y registra el resultado con la fecha nueva. Si fue rechazada, se da de baja.</li>
+</ol>
+<p>Una serie con la certificación vencida no se puede entregar.</p>
+</section>
+
+<section>
+<h2>Cargos y finiquito</h2>
+<ul>
+  <li><strong>Cargos:</strong> elige a la persona para ver lo que tiene, imprimirlo o enviarlo por correo. En la lista puedes marcar a varias y descargar un ZIP.</li>
+  <li><strong>Finiquito:</strong> elige a quien se va, indica qué devuelve y qué se da de baja, pide la firma y cierra. Queda no vigente y con un acta para su carpeta.</li>
+</ul>
+<p class="ojo">Haz el finiquito antes de que la persona se vaya. Se puede cerrar con cosas pendientes, pero hay que explicar el motivo y quedan a su nombre.</p>
+</section>
+
+<section>
+<h2>Etiquetas y papel</h2>
+<ul>
+  <li><strong>Etiquetas:</strong> imprime siempre a tamaño real (100 %). Prueba primero en papel común.</li>
+  <li><strong>Actas › Formulario en papel:</strong> hojas para terreno sin teléfono. Después se registran con su N° y una foto.</li>
+</ul>
+</section>
+
+<section>
+<h2>Si algo no funciona</h2>
+<table>
+  <tr><th>Qué pasa</th><th>Qué hacer</th></tr>
+  <tr><td>Alguien no puede ingresar</td><td>Revisa en <strong>Maestros › Usuarios</strong> que esté activo y que la cuenta sea la misma que usa.</td></tr>
+  <tr><td>Un saldo parece malo</td><td><strong>Configuración › Revisar stock</strong>. Si hay diferencias, usa <strong>Corregir según el libro</strong>.</td></tr>
+  <tr><td>Alguien editó la planilla de Google</td><td>En Google Sheets: Archivo › Historial de versiones. Después usa <strong>Revisar stock</strong>.</td></tr>
+  <tr><td>El sistema está lento o falla algo de Google</td><td>En el proyecto de Apps Script, ejecuta <strong>medirRendimiento</strong> y <strong>paso3RevisarInstalacion</strong>. El resultado aparece en el registro de ejecución.</td></tr>
+</table>
+</section>
+</body>
+</html>
