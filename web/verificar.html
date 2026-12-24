@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="es-CL">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Verificar acta - Yuval SpA</title>
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" href="../m/iconos/icono-192.png">
+<link rel="stylesheet" href="../shared/css/base.css">
+<style>
+  main { max-width: 440px; margin: 0 auto; padding: 32px 18px; display: grid; gap: 16px; }
+  img { width: 170px; height: auto; }
+  h1 { font-size: 24px; }
+  dl { margin: 0; display: grid; grid-template-columns: auto 1fr; gap: 8px 18px; padding: 16px; background: var(--superficie); border: 1px solid var(--linea); border-radius: var(--radio); }
+  dt { color: var(--gris-2); }
+  dd { margin: 0; font-weight: 600; }
+  input[type="file"] { min-height: 44px; }
+</style>
+</head>
+<body>
+<main>
+  <img src="../shared/img/logo-yuval.png" alt="Yuval SpA" width="170" height="69">
+  <h1>Verificar acta</h1>
+  <div id="resultado" role="status"><p class="nota">Consultando…</p></div>
+</main>
+<script type="module">
+/* Página pública a la que lleva el QR de cada acta. No muestra datos personales. */
+import { llamar } from '../shared/js/api.js';
+import { h } from '../shared/js/dom.js';
+import { formatoFechaHora } from '../shared/js/formato.js';
+
+const zona = document.getElementById('resultado');
+
+async function comparar(archivo, huella, salida) {
+  const b = await crypto.subtle.digest('SHA-256', await archivo.arrayBuffer());
+  const igual = [...new Uint8Array(b)].map((x) => x.toString(16).padStart(2, '0')).join('') === huella;
+  salida.className = igual ? 'aviso-ok' : 'aviso-error';
+  salida.textContent = igual ? 'El archivo es idéntico al original.' : 'El archivo no es el original: fue modificado o corresponde a otra acta.';
+}
+
+async function verificar() {
+  const token = location.hash.slice(1);
+  if (!token) return zona.replaceChildren(h('p', { class: 'aviso' }, 'Escanea el código QR que está al pie del acta.'));
+  zona.replaceChildren(h('p', { class: 'nota' }, 'Consultando…'));
+  try {
+    const a = await llamar('acta.verificar', { token });
+    const salida = h('p');
+    zona.style.cssText = 'display:grid;gap:16px';
+    zona.replaceChildren(
+      h('p', { class: a.estado === 'VIGENTE' ? 'aviso-ok' : 'aviso-error' }, a.estado === 'VIGENTE' ? 'Acta auténtica y vigente.' : 'Acta auténtica, pero ANULADA. No tiene validez.'),
+      h('dl', {}, h('dt', {}, 'Empresa'), h('dd', {}, a.empresa), h('dt', {}, 'N° de acta'), h('dd', {}, String(a.n_acta).padStart(6, '0')), h('dt', {}, 'Tipo'), h('dd', {}, a.tipo),
+        h('dt', {}, 'Fecha'), h('dd', {}, formatoFechaHora(a.fecha)), h('dt', {}, 'Líneas'), h('dd', {}, String(a.lineas))),
+      a.pdf_sha256 ? h('label', { class: 'campo' }, 'Comprobar que un PDF no fue modificado',
+        h('input', { type: 'file', accept: 'application/pdf', onchange: (e) => { if (e.target.files[0]) comparar(e.target.files[0], a.pdf_sha256, salida); } }),
+        h('span', { class: 'ayuda' }, 'El archivo no se sube: se compara en este equipo.')) : '', salida);
+  } catch (e) {
+    zona.replaceChildren(h('p', { class: 'aviso-error' }, e.message));
+  }
+}
+window.addEventListener('hashchange', verificar);
+verificar();
+</script>
+</body>
+</html>
