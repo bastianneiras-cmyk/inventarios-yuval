@@ -11,7 +11,8 @@ const CLAVE_SIN_CONEXION = 'inv.simular-sin-conexion';
 const TIEMPO_MAXIMO = 45000;
 const TEMPORALES = ['SIN_CONEXION', 'OCUPADO', 'ERROR_INTERNO', 'RESPUESTA_INVALIDA', 'SIN_CONFIG', 'SESION_EXPIRADA'];
 
-export const SIMULADOR = !CONFIG.API_URL && /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+// En este computador (localhost) siempre se usa el simulador: Google solo acepta el ingreso desde GitHub Pages.
+export const SIMULADOR = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname) || !CONFIG.API_URL;
 
 export class ErrorApi extends Error {
   constructor(codigo, mensaje, extra) {

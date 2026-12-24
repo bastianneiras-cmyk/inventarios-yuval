@@ -18,8 +18,8 @@ export const TITULOS = {
   FINIQUITO: 'Acta de Cierre por Finiquito'
 };
 
-const ROJO = [220, 0, 0], LINEA = [205, 203, 198];
-export const GRIS = [50, 49, 46], SUAVE = [110, 108, 103];
+const ROJO = [200, 16, 46], LINEA = [205, 211, 216];
+export const GRIS = [42, 46, 51], SUAVE = [98, 106, 115];
 export const MARGEN = 16, ANCHO = 215.9, ALTO = 279.4, UTIL = ANCHO - MARGEN * 2;
 
 let logo = null;
