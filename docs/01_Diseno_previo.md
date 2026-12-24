@@ -288,7 +288,7 @@ Para eso, los movimientos migrados llevan `origen = MIGRACION` y `delta_stock = 
 
 **Para las actas (Fase 2):** RUT de la empresa, razón social exacta y texto de declaración.
 
-**Colores tomados del logo:** rojo `#DC0000`, gris `#32312E`, amarillo `#FFF400`.
+**Colores tomados del logo Yuval Inventarios (24-12-2026):** rojo `#C8102E`, carbón `#2A2E33`, gris acero `#8A949C`, amarillo `#FEC215`, fondo `#F2F4F5`. Logos e íconos se generan con `dev/marca/generar_logos.py`.
 
 ---
 
