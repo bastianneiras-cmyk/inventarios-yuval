@@ -5,5 +5,6 @@ referencia/
 *.csv
 instalar/
 PROMPT_Inventarios_Yuval.md
+publicar/
 .claude/
 __pycache__/
